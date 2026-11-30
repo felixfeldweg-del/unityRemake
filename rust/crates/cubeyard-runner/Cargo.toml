@@ -1,0 +1,13 @@
+[package]
+name = "cubeyard-runner"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cubeyard-runner"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+cubeyard-core = { path = "../cubeyard-core" }

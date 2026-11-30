@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "name": "Cubeyard Demo",
+  "scene": {
+    "name": "Playground",
+    "roots": [
+      {
+        "id": 1,
+        "name": "Ground",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": -2.6
+          },
+          "rotation": 0.0,
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "components": [
+          {
+            "id": 2,
+            "enabled": true,
+            "kind": {
+              "type": "shape",
+              "shape": "rect",
+              "color": "#1f2937",
+              "size": {
+                "x": 9.0,
+                "y": 0.25
+              }
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": 3,
+        "name": "Main Camera",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "rotation": 0.0,
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "components": [
+          {
+            "id": 4,
+            "enabled": true,
+            "kind": {
+              "type": "camera",
+              "background": "#0b0e14",
+              "size": 5.2,
+              "follow": "Player",
+              "smoothing": 4.0
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": 5,
+        "name": "Player",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": -2.0,
+            "y": -0.2
+          },
+          "rotation": 0.0,
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "components": [
+          {
+            "id": 6,
+            "enabled": true,
+            "kind": {
+              "type": "shape",
+              "shape": "triangle",
+              "color": "#7dd3fc",
+              "size": {
+                "x": 0.8,
+                "y": 0.8
+              }
+            }
+          },
+          {
+            "id": 7,
+            "enabled": true,
+            "kind": {
+              "type": "script",
+              "script": "player",
+              "props": {
+                "speed": 4.0
+              }
+            }
+          }
+        ],
+        "children": [
+          {
+            "id": 8,
+            "name": "Player Marker",
+            "active": true,
+            "transform": {
+              "position": {
+                "x": 0.0,
+                "y": 0.55
+              },
+              "rotation": 0.0,
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              }
+            },
+            "components": [
+              {
+                "id": 9,
+                "enabled": true,
+                "kind": {
+                  "type": "shape",
+                  "shape": "circle",
+                  "color": "#e0f2fe",
+                  "size": {
+                    "x": 0.16,
+                    "y": 0.16
+                  }
+                }
+              }
+            ],
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "name": "Pulsar",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": 2.0,
+            "y": 1.5
+          },
+          "rotation": 0.0,
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "components": [
+          {
+            "id": 11,
+            "enabled": true,
+            "kind": {
+              "type": "shape",
+              "shape": "circle",
+              "color": "#fbbf24",
+              "size": {
+                "x": 1.0,
+                "y": 1.0
+              }
+            }
+          },
+          {
+            "id": 12,
+            "enabled": true,
+            "kind": {
+              "type": "script",
+              "script": "spin",
+              "props": {
+                "degrees_per_second": 45.0
+              }
+            }
+          },
+          {
+            "id": 13,
+            "enabled": true,
+            "kind": {
+              "type": "script",
+              "script": "pulse",
+              "props": {
+                "amount": 0.15
+              }
+            }
+          }
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "name": "Orbiter",
+        "active": true,
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "rotation": 0.0,
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        "components": [
+          {
+            "id": 15,
+            "enabled": true,
+            "kind": {
+              "type": "shape",
+              "shape": "rect",
+              "color": "#c4b5fd",
+              "size": {
+                "x": 0.38,
+                "y": 0.38
+              }
+            }
+          },
+          {
+            "id": 16,
+            "enabled": true,
+            "kind": {
+              "type": "script",
+              "script": "orbit",
+              "props": {
+                "radius": 1.5,
+                "speed": 1.2
+              }
+            }
+          }
+        ],
+        "children": []
+      }
+    ],
+    "next_id": 17
+  },
+  "scripts": {
+    "orbit": {
+      "name": "Orbit",
+      "source": "\nfn on_update(entity, props, input, dt, elapsed) {\n    let radius = 1.2;\n    let speed = 1.4;\n    if props.contains(\"radius\") { radius = props[\"radius\"]; }\n    if props.contains(\"speed\") { speed = props[\"speed\"]; }\n    let angle = elapsed * speed;\n    entity.set_position(cos(angle) * radius, sin(angle) * radius * 0.6);\n}\n"
+    },
+    "player": {
+      "name": "Player Controller",
+      "source": "\nfn on_update(entity, props, input, dt, elapsed) {\n    let speed = 4.0;\n    if props.contains(\"speed\") { speed = props[\"speed\"]; }\n    let x = entity.x();\n    let y = entity.y();\n    if input.is_down(\"a\") || input.is_down(\"arrowleft\") { x -= speed * dt; }\n    if input.is_down(\"d\") || input.is_down(\"arrowright\") { x += speed * dt; }\n    if input.is_down(\"w\") || input.is_down(\"arrowup\") { y += speed * dt; }\n    if input.is_down(\"s\") || input.is_down(\"arrowdown\") { y -= speed * dt; }\n    entity.set_position(x, y);\n}\n"
+    },
+    "pulse": {
+      "name": "Pulse",
+      "source": "\nfn on_update(entity, props, input, dt, elapsed) {\n    let time = 0.0;\n    if entity.has(\"time\") { time = entity.get(\"time\"); }\n    time += dt;\n    entity.set(\"time\", time);\n\n    let amount = 0.15;\n    if props.contains(\"amount\") { amount = props[\"amount\"]; }\n    let scale = 1.0 + amount * sin(time * 4.0);\n    entity.set_scale(scale, scale);\n}\n"
+    },
+    "spin": {
+      "name": "Spin",
+      "source": "\nfn on_update(entity, props, input, dt, elapsed) {\n    let degrees = 45.0;\n    if props.contains(\"degrees_per_second\") { degrees = props[\"degrees_per_second\"]; }\n    entity.set_rotation(entity.rotation() + degrees * dt);\n}\n"
+    }
+  }
+}
