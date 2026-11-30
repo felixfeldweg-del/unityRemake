@@ -7,10 +7,11 @@ It is **not a web application**. The active implementation is the Cargo workspac
 in [`rust/`](rust/README.md); it has no browser, server or external-service
 dependency.
 
-> **Status:** `0.1.0` developer preview, checkpointed 2026-11-30. The slice
-> builds, passes 30 tests, and runs both headless and as an interactive terminal
-> app. See [Progress and status](docs/PROGRESS.md) for the exact verification
-> snapshot, and [Architecture](docs/ARCHITECTURE.md) for how the pieces fit.
+> **Status:** `0.1.0` developer preview, checkpointed 2026-11-30 and tagged
+> `v0.1.0`. The slice builds, passes 30 tests, and runs both headless and as an
+> interactive terminal app. See [Progress and status](docs/PROGRESS.md) for the
+> exact verification snapshot, and [Architecture](docs/ARCHITECTURE.md) for how
+> the pieces fit.
 
 ## What works
 

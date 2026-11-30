@@ -1,9 +1,11 @@
 # Progress and status
 
-**Last updated:** 2026-11-30  
-**Milestone:** `0.1.0` developer preview — first native Rust vertical slice  
-**Repository state:** local Git repository; source and docs are committed. No
-remote is configured in this workspace at checkpoint time.
+**Last updated:** 2026-11-30
+
+**Milestone:** `0.1.0` developer preview — first native Rust vertical slice
+**Checkpoint:** annotated tag `v0.1.0` on the committed source and docs
+**Repository state:** local Git repository; no remote is configured in this
+workspace at checkpoint time.
 
 ## Goal
 
@@ -204,4 +206,4 @@ and [Development](DEVELOPMENT.md) for commands and troubleshooting.
 | --- | --- |
 | 2026-11-30 | Native Rust workspace created: core scene/runtime, headless runner and terminal studio. |
 | 2026-11-30 | Hardened script identity, dirty state, reparenting, validation, resource limits and CLI exit behaviour; expanded to 30 tests. |
-| 2026-11-30 | Final verification pass, repository documentation and Git checkpoint of the vertical slice. |
+| 2026-11-30 | Final verification pass, repository documentation and tagged `v0.1.0` Git checkpoint of the vertical slice. |

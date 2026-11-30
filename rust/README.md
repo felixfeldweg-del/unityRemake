@@ -88,7 +88,8 @@ fn on_update(entity, props, input, dt, elapsed) {
 
 Available entity methods: `x()`, `y()`, `rotation()`, `scale_x()`, `scale_y()`,
 `name()`, `set_position(x, y)`, `set_rotation(degrees)`, `set_scale(x, y)`,
-`log(message)`, plus writable per-component memory:
+`log(message)`, plus writable per-component memory via `has(key)`, `get(key)`,
+`set(key, value)` and `remove(key)`:
 
 ```rhai
 fn on_update(entity, props, input, dt, elapsed) {
@@ -114,9 +115,10 @@ transform, components and children. Components are `shape`, `camera` or
 `script`. Runtime state such as script startup flags is not serialized.
 
 The runner validates object/component IDs and script references before it
-starts. It exits non-zero on validation errors, compile errors and runtime
-script errors; `--allow-errors` keeps exit code 0 while inspecting a broken
-project. `--hold` injects held keys for controller tests.
+starts. Structural validation errors always exit non-zero. Script compile and
+runtime errors also exit non-zero unless `--allow-errors` is set, which keeps
+the exit code 0 so a broken script can be inspected. `--hold` injects held keys
+for controller tests.
 
 ## Current limits
 

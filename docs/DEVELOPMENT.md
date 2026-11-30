@@ -160,7 +160,7 @@ and PTY behaviour differs across platforms.
 | `Invalid JSON` while editing props | Props values must be valid JSON (`4.0`, `"fast"`, `true`, `{}`). |
 | Runner exits 1 with validation errors | Fix duplicate IDs or attach a missing script; run the studio to repair the project. |
 | `Too many operations` in Console | A script exceeded the 100,000-operation budget; add a terminating condition. |
-| Runner exits 1 after reporting script errors | Use `--allow-errors` only to inspect, then fix the script. |
+| Runner exits 1 after reporting script errors | Use `--allow-errors` only to inspect, then fix the script. It does not bypass structural validation. |
 | Default project not found | The default path is relative to `rust/`; run from there or pass `--project`. |
 | Cargo rebuilds after a workspace restore | `target/` is not checked in; this is expected and requires no reprovisioning of source. |
 
@@ -173,11 +173,28 @@ and PTY behaviour differs across platforms.
   ignored. Do not commit it.
 - Keep `Cargo.lock` and documentation changes in the same checkpoint as the
   behavior they describe.
-- This workspace’s Git history is local; no remote is configured at the
-  checkpoint. If you add one, choose the visibility before pushing, and never
-  commit local scripts, credentials or generated project saves.
 - Commit messages should describe the intent, not just the files. A useful
   checkpoint leaves `git status --short` clean.
+- The `v0.1.0` annotated tag marks the committed vertical slice. The workspace
+  has no remote; its history is local until a destination is chosen.
+
+### Publishing later
+
+The repository intentionally has no remote, because a destination and its
+visibility are the owner’s decision. With an empty remote already created, an
+authenticated Git client can publish the checkpoint without rewriting history:
+
+```bash
+# <repository-url> is the HTTPS or SSH URL of the empty destination repository
+git branch main HEAD
+git remote add origin <repository-url>
+git push -u origin main
+git push origin v0.1.0
+```
+
+This workspace has no GitHub CLI or credentials, so creating the hosted
+repository itself is not possible here. Never put a token, password or private
+key into a tracked file; use the platform’s credential manager or secret store.
 
 When changing behavior, update the relevant source of truth:
 
