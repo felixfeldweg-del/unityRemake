@@ -181,12 +181,13 @@ and PTY behaviour differs across platforms.
 ### Publishing later
 
 The repository intentionally has no remote, because a destination and its
-visibility are the owner’s decision. With an empty remote already created, an
-authenticated Git client can publish the checkpoint without rewriting history:
+visibility are the owner’s decision. The workspace’s default `master` branch and
+its `main` branch both publish the complete checkpoint, so cloning the workspace
+repository checks out the project. With an empty remote already created, an
+authenticated Git client can publish without rewriting history:
 
 ```bash
 # <repository-url> is the HTTPS or SSH URL of the empty destination repository
-git branch main HEAD
 git remote add origin <repository-url>
 git push -u origin main
 git push origin v0.1.0
