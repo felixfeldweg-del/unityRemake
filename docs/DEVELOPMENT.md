@@ -182,8 +182,9 @@ and PTY behaviour differs across platforms.
 
 The repository intentionally has no remote, because a destination and its
 visibility are the owner’s decision. The workspace’s default `master` branch and
-its `main` branch both publish the complete checkpoint, so cloning the workspace
-repository checks out the project. With an empty remote already created, an
+its `main` branch both contain the project with the current documentation, so
+cloning the workspace repository checks out the complete source; the annotated
+`v0.1.0` tag marks the code checkpoint. With an empty remote already created, an
 authenticated Git client can publish without rewriting history:
 
 ```bash
