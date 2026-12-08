@@ -175,28 +175,27 @@ and PTY behaviour differs across platforms.
   behavior they describe.
 - Commit messages should describe the intent, not just the files. A useful
   checkpoint leaves `git status --short` clean.
-- The `v0.1.0` annotated tag marks the committed vertical slice. The workspace
-  has no remote; its history is local until a destination is chosen.
+- The `v0.1.0` annotated tag marks the committed vertical slice. The project is
+  published at <https://github.com/felixfeldweg-del/unityRemake>; `origin` points
+  there and `main` tracks `origin/main`.
 
-### Publishing later
+### Publishing
 
-The repository intentionally has no remote, because a destination and its
-visibility are the owner’s decision. The workspace’s default `master` branch and
-its `main` branch both contain the project with the current documentation, so
-cloning the workspace repository checks out the complete source; the annotated
-`v0.1.0` tag marks the code checkpoint. With an empty remote already created, an
-authenticated Git client can publish without rewriting history:
+The project is published at
+<https://github.com/felixfeldweg-del/unityRemake>. The `main` branch tracks
+`origin/main` and the annotated `v0.1.0` tag is pushed, so a clone of either the
+workspace repository or the GitHub repository contains the complete project. The
+workspace default `master` branch points at the same commit as `main`.
+
+For later checkpoints, commit on `main`, push it, and push the new tag:
 
 ```bash
-# <repository-url> is the HTTPS or SSH URL of the empty destination repository
-git remote add origin <repository-url>
-git push -u origin main
-git push origin v0.1.0
+git push origin main
+git push origin <tag>
 ```
 
-This workspace has no GitHub CLI or credentials, so creating the hosted
-repository itself is not possible here. Never put a token, password or private
-key into a tracked file; use the platform’s credential manager or secret store.
+Never put a token, password or private key into a tracked file; use the
+platform’s credential manager or secret store.
 
 When changing behavior, update the relevant source of truth:
 

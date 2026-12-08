@@ -4,10 +4,11 @@
 
 **Milestone:** `0.1.0` developer preview — first native Rust vertical slice
 **Checkpoint:** annotated tag `v0.1.0` on the committed source and docs
-**Repository state:** local Git repository; the default `master` branch and the
-publishing `main` branch both contain the project with the current
-documentation; the annotated `v0.1.0` tag marks the code checkpoint. No remote is
-configured in this workspace.
+**Repository state:** published at
+<https://github.com/felixfeldweg-del/unityRemake>; the default `master` branch and
+the publishing `main` branch both contain the project with the current
+documentation, and `main` tracks `origin/main`; the annotated `v0.1.0` tag marks
+the code checkpoint and is pushed.
 
 ## Goal
 
@@ -165,9 +166,6 @@ points were documented product limits and design debt, listed below.
 - The project format has a `version` field but no migration framework yet.
 - The parked TypeScript/browser prototype and C# benchmark are not built or
   tested by the Rust workspace.
-- No remote is configured at this checkpoint, so the history is local to this
-  workspace. Add a remote only when a destination and its visibility have been
-  chosen.
 
 ## Next milestones
 
@@ -210,3 +208,4 @@ and [Development](DEVELOPMENT.md) for commands and troubleshooting.
 | 2026-11-30 | Hardened script identity, dirty state, reparenting, validation, resource limits and CLI exit behaviour; expanded to 30 tests. |
 | 2026-11-30 | Final verification pass, repository documentation and tagged `v0.1.0` Git checkpoint of the vertical slice. |
 | 2026-12-08 | Populated the workspace's default `master` branch and `main` at the project commit; documented the branch split and corrected the publish steps. |
+| 2026-12-08 | Published the project to GitHub at `felixfeldweg-del/unityRemake`; pushed `main` and the annotated `v0.1.0` tag. |
